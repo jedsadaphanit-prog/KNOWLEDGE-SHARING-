@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe — E2: ลงทะเบียน Event (3 Screens)</title>
+  <link rel="stylesheet" href="../design-system/design-tokens.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-th);
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+      padding: var(--space-8);
+      line-height: var(--leading-relaxed);
+    }
+
+    /* ============ Page Header ============ */
+    .page-header {
+      max-width: 1440px;
+      margin: 0 auto var(--space-8);
+    }
+    .page-header h1 {
+      font-size: var(--text-h2);
+      font-weight: var(--weight-bold);
+      margin-bottom: var(--space-2);
+    }
+    .page-header .meta {
+      color: var(--color-text-secondary);
+      font-size: var(--text-body-sm);
+    }
+    .page-header .badges {
+      display: flex; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: var(--space-1);
+      padding: 4px 10px; border-radius: var(--radius-full);
+      background: var(--color-primary-subtle); color: var(--color-primary-dark);
+      font-size: var(--text-xs); font-weight: var(--weight-medium);
+    }
+    .chip.gray { background: var(--color-gray-200); color: var(--color-gray-700); }
+
+    /* ============ Wireframe Grid ============ */
+    .wireframe-grid {
+      max-width: 1440px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+    }
+    @media (max-width: 1200px) {
+      .wireframe-grid { grid-template-columns: 1fr; }
+    }
+
+    .screen-wrap {
+      display: flex; flex-direction: column; gap: var(--space-3);
+    }
+    .screen-label {
+      display: flex; align-items: center; gap: var(--space-2);
+      font-size: var(--text-body-sm); font-weight: var(--weight-semibold);
+      color: var(--color-text-secondary);
+    }
+    .screen-step {
+      width: 24px; height: 24px; border-radius: var(--radius-full);
+      background: var(--color-primary); color: var(--color-text-inverse);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: var(--text-xs); font-weight: var(--weight-bold);
+    }
+    .screen-title {
+      font-size: var(--text-h4); font-weight: var(--weight-bold);
+      color: var(--color-text-primary);
+    }
+
+    /* ============ Phone Frame ============ */
+    .phone {
+      width: 100%; max-width: 390px; margin: 0 auto;
+      background: var(--color-white);
+      border-radius: 36px;
+      border: 10px solid var(--color-secondary);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      aspect-ratio: 390/844;
+      display: flex; flex-direction: column;
+      position: relative;
+    }
+
+    /* Notch */
+    .phone::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 24px;
+      background: var(--color-secondary);
+      border-radius: 0 0 16px 16px;
+      z-index: 10;
+    }
+
+    /* Status bar */
+    .status-bar {
+      padding: 10px 24px 4px;
+      font-size: var(--text-xs); font-weight: var(--weight-semibold);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* App header */
+    .app-header {
+      padding: var(--space-3) var(--space-4);
+      display: flex; align-items: center; gap: var(--space-3);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    .app-header .back {
+      width: 36px; height: 36px; border-radius: var(--radius-md);
+      background: var(--color-gray-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: var(--color-text-primary);
+    }
+    .app-header .title {
+      font-size: var(--text-body); font-weight: var(--weight-semibold);
+      flex: 1;
+    }
+
+    /* Scroll body */
+    .phone-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 100px;
+    }
+    .phone-body::-webkit-scrollbar { width: 4px; }
+    .phone-body::-webkit-scrollbar-thumb { background: var(--color-gray-300); border-radius: 2px; }
+
+    /* ============ Common UI ============ */
+    .hero {
+      width: 100%; aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      position: relative;
+      display: flex; align-items: flex-end;
+      padding: var(--space-4);
+      color: var(--color-text-inverse);
+    }
+    .hero::after {
+      content: '🧠'; position: absolute;
+      top: var(--space-3); right: var(--space-4);
+      font-size: 48px; opacity: 0.6;
+    }
+    .hero h2 {
+      font-size: var(--text-h3); font-weight: var(--weight-bold);
+      line-height: var(--leading-snug);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .hero .caption {
+      font-size: var(--text-xs); opacity: 0.9;
+      letter-spacing: var(--tracking-wider); text-transform: uppercase;
+      margin-bottom: var(--space-2);
+    }
+
+    .section { padding: var(--space-4); }
+    .section + .section { border-top: 1px solid var(--color-border-light); }
+    .section-title {
+      font-size: var(--text-caption); font-weight: var(--weight-semibold);
+      color: var(--color-text-secondary); letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      margin-bottom: var(--space-3);
+    }
+
+    .meta-row {
+      display: flex; align-items: center; gap: var(--space-3);
+      padding: var(--space-2) 0;
+      font-size: var(--text-body-sm);
+    }
+    .meta-row .icon {
+      width: 32px; height: 32px; border-radius: var(--radius-md);
+      background: var(--color-primary-subtle);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .meta-row .label {
+      color: var(--color-text-secondary); font-size: var(--text-xs);
+    }
+    .meta-row .value {
+      color: var(--color-text-primary); font-weight: var(--weight-medium);
+    }
+
+    .social-proof {
+      display: flex; align-items: center; gap: var(--space-3);
+      padding: var(--space-3); margin-top: var(--space-3);
+      background: var(--color-info-subtle); border-radius: var(--radius-md);
+      font-size: var(--text-body-sm);
+    }
+    .avatars { display: flex; }
+    .avatars .avatar {
+      width: 28px; height: 28px; border-radius: var(--radius-full);
+      border: 2px solid var(--color-white);
+      margin-left: -8px;
+      background: var(--color-primary-muted);
+      display: flex; align-items: center; justify-content: center;
+      font-size: var(--text-xs); font-weight: var(--weight-semibold);
+      color: var(--color-primary-dark);
+    }
+    .avatars .avatar:first-child { margin-left: 0; }
+
+    /* Form */
+    .field { margin-bottom: var(--space-4); }
+    .field label {
+      display: block; font-size: var(--text-body-sm);
+      font-weight: var(--weight-medium); margin-bottom: var(--space-2);
+      color: var(--color-text-primary);
+    }
+    .field label .required { color: var(--color-danger); }
+    .field .hint {
+      font-size: var(--text-xs); color: var(--color-text-secondary);
+      margin-top: var(--space-1);
+    }
+    .input {
+      width: 100%;
+      height: var(--size-input-md);
+      padding: 0 var(--space-input-x);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-primary);
+      font-family: inherit;
+      font-size: var(--text-body);
+      color: var(--color-text-primary);
+    }
+    .input.prefilled {
+      background: var(--color-gray-100);
+      color: var(--color-text-secondary);
+      display: flex; align-items: center; gap: var(--space-2);
+    }
+    .input.prefilled .lock { font-size: 14px; }
+    .input-lg { height: var(--size-input-lg); }
+    textarea.input {
+      height: auto; padding: var(--space-input-y) var(--space-input-x);
+      resize: none; line-height: var(--leading-relaxed);
+    }
+
+    .check-row {
+      display: flex; align-items: flex-start; gap: var(--space-2);
+      padding: var(--space-3);
+      background: var(--color-warning-subtle);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-warning-light);
+      margin-top: var(--space-2);
+    }
+    .check-row input[type="checkbox"] {
+      margin-top: 2px; accent-color: var(--color-primary);
+    }
+    .check-row .text {
+      font-size: var(--text-body-sm); line-height: var(--leading-normal);
+    }
+    .check-row .text small {
+      display: block; color: var(--color-text-secondary);
+      margin-top: 2px; font-size: var(--text-xs);
+    }
+
+    /* Sticky bottom CTA */
+    .bottom-cta {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: var(--space-4);
+      background: var(--color-white);
+      border-top: 1px solid var(--color-border-light);
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.04);
+    }
+    .btn {
+      width: 100%;
+      height: var(--size-btn-lg);
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: var(--text-body);
+      font-weight: var(--weight-semibold);
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--space-2);
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--color-primary); color: var(--color-text-inverse);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-ghost {
+      background: transparent; color: var(--color-text-primary);
+    }
+    .btn-row { display: flex; gap: var(--space-2); }
+    .btn-row .btn-ghost { flex: 0 0 30%; }
+    .btn-row .btn-primary { flex: 1; }
+
+    .auto-save {
+      display: flex; align-items: center; gap: var(--space-1);
+      font-size: var(--text-xs); color: var(--color-success-dark);
+      margin-top: var(--space-2); justify-content: center;
+    }
+
+    /* ============ Confirm Screen (Success) ============ */
+    .success-hero {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: var(--space-8) var(--space-6);
+      background: linear-gradient(180deg, var(--color-primary-subtle) 0%, var(--color-white) 60%);
+      position: relative;
+    }
+    .success-icon {
+      width: 96px; height: 96px; border-radius: var(--radius-full);
+      background: var(--color-success);
+      color: var(--color-text-inverse);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px; margin-bottom: var(--space-6);
+      box-shadow: 0 8px 24px rgba(40, 199, 111, 0.4);
+      position: relative;
+    }
+    .success-icon::after {
+      content: '🎉';
+      position: absolute; top: -8px; right: -16px;
+      font-size: 32px;
+    }
+    .success-title {
+      font-size: var(--text-h2); font-weight: var(--weight-bold);
+      margin-bottom: var(--space-2);
+    }
+    .success-subtitle {
+      font-size: var(--text-body); color: var(--color-text-secondary);
+      margin-bottom: var(--space-6);
+    }
+    .ticket {
+      width: 100%; max-width: 320px;
+      background: var(--color-white);
+      border: 1px dashed var(--color-border-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      position: relative;
+      text-align: left;
+      box-shadow: var(--shadow-md);
+    }
+    .ticket::before, .ticket::after {
+      content: ''; position: absolute;
+      width: 16px; height: 16px; border-radius: var(--radius-full);
+      background: var(--color-bg-tertiary);
+      top: 50%; transform: translateY(-50%);
+    }
+    .ticket::before { left: -8px; }
+    .ticket::after { right: -8px; }
+    .ticket .label {
+      font-size: var(--text-xs); letter-spacing: var(--tracking-wide);
+      color: var(--color-text-secondary); text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .ticket .value {
+      font-size: var(--text-body-sm); font-weight: var(--weight-semibold);
+      margin-bottom: var(--space-3);
+    }
+    .ticket .qr {
+      width: 100%; aspect-ratio: 1;
+      background: repeating-linear-gradient(
+        45deg, var(--color-secondary),
+        var(--color-secondary) 4px,
+        var(--color-white) 4px,
+        var(--color-white) 8px
+      );
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-text-inverse);
+      font-size: var(--text-xs); font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-wider);
+    }
+
+    .next-actions {
+      padding: var(--space-4);
+      background: var(--color-gray-50);
+    }
+    .next-actions h4 {
+      font-size: var(--text-caption); font-weight: var(--weight-semibold);
+      color: var(--color-text-secondary);
+      text-transform: uppercase; letter-spacing: var(--tracking-wide);
+      margin-bottom: var(--space-3);
+    }
+    .action-item {
+      display: flex; align-items: center; gap: var(--space-3);
+      padding: var(--space-3);
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-2);
+      border: 1px solid var(--color-border-light);
+    }
+    .action-item .icon {
+      width: 36px; height: 36px; border-radius: var(--radius-md);
+      background: var(--color-primary-subtle);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .action-item .text { flex: 1; font-size: var(--text-body-sm); }
+    .action-item .text strong { display: block; font-weight: var(--weight-semibold); }
+    .action-item .text small { color: var(--color-text-secondary); font-size: var(--text-xs); }
+    .action-item .arrow { color: var(--color-text-tertiary); }
+
+    /* Annotations (designer notes) */
+    .annotations {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      border-left: 4px solid var(--color-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .annotations h4 {
+      font-size: var(--text-body-sm);
+      font-weight: var(--weight-semibold);
+      margin-bottom: var(--space-2);
+      color: var(--color-primary-dark);
+    }
+    .annotations ul { list-style: none; }
+    .annotations li {
+      padding: var(--space-1) 0;
+      font-size: var(--text-xs);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-normal);
+      display: flex; gap: var(--space-2);
+    }
+    .annotations li::before {
+      content: '→'; color: var(--color-primary); flex-shrink: 0;
+    }
+
+    /* Flow arrow */
+    .flow-indicator {
+      display: flex; align-items: center; justify-content: center;
+      gap: var(--space-2);
+      margin: var(--space-4) 0;
+      padding: var(--space-3);
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs); color: var(--color-text-secondary);
+    }
+
+    /* Legend */
+    .legend {
+      max-width: 1440px;
+      margin: var(--space-8) auto 0;
+      padding: var(--space-6);
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .legend h3 {
+      font-size: var(--text-h4); font-weight: var(--weight-bold);
+      margin-bottom: var(--space-4);
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-4);
+    }
+    .legend-item {
+      padding: var(--space-3);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+    }
+    .legend-item strong {
+      display: block; font-size: var(--text-body-sm);
+      margin-bottom: var(--space-1); color: var(--color-primary-dark);
+    }
+    .legend-item p {
+      font-size: var(--text-xs); color: var(--color-text-secondary);
+      line-height: var(--leading-normal);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Page Header -->
+<header class="page-header">
+  <h1>Wireframe: E2 — ลงทะเบียน Event</h1>
+  <p class="meta">User Story: "ในฐานะพนักงาน ฉันต้องการลงทะเบียนเข้าร่วมงานใน ≤ 3 clicks · Form มี prefill ข้อมูลจาก SSO · confirm ด้วย email"</p>
+  <div class="badges">
+    <span class="chip">👤 Persona: พี่แนน (Employee)</span>
+    <span class="chip">📱 Mobile-first · 390px</span>
+    <span class="chip">⚡ Priority: P0</span>
+    <span class="chip gray">🎯 MoT: First Registration</span>
+    <span class="chip gray">⏱ Target ≤ 60s / 3 clicks</span>
+  </div>
+</header>
+
+<!-- Wireframes -->
+<div class="wireframe-grid">
+
+  <!-- ==================== SCREEN 1: ENTRY ==================== -->
+  <div class="screen-wrap">
+    <div class="screen-label">
+      <span class="screen-step">1</span>
+      <span class="screen-title">Entry — Event Detail</span>
+    </div>
+
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>•••</span>
+      </div>
+      <div class="app-header">
+        <div class="back">‹</div>
+        <div class="title">รายละเอียดงาน</div>
+      </div>
+
+      <div class="phone-body">
+        <!-- Hero -->
+        <div class="hero">
+          <div>
+            <div class="caption">Thinktank · Q2/2026</div>
+            <h2>AI for Real Factory:<br/>ระดมสมองโอกาส Q2</h2>
+          </div>
+        </div>
+
+        <!-- Meta -->
+        <div class="section">
+          <div class="meta-row">
+            <div class="icon">📅</div>
+            <div>
+              <div class="label">วันและเวลา</div>
+              <div class="value">28 เม.ย. 2026 · 13:00–17:00 น.</div>
+            </div>
+          </div>
+          <div class="meta-row">
+            <div class="icon">📍</div>
+            <div>
+              <div class="label">สถานที่</div>
+              <div class="value">Real Factory · Hall A ชั้น 3</div>
+            </div>
+          </div>
+          <div class="meta-row">
+            <div class="icon">⏰</div>
+            <div>
+              <div class="label">ปิดรับลงทะเบียน</div>
+              <div class="value" style="color: var(--color-warning-dark);">25 เม.ย. · อีก 3 วัน</div>
+            </div>
+          </div>
+
+          <div class="social-proof">
+            <div class="avatars">
+              <div class="avatar">AP</div>
+              <div class="avatar">NT</div>
+              <div class="avatar">JK</div>
+              <div class="avatar">+</div>
+            </div>
+            <div><strong>42 คน</strong> จากทีมคุณลงทะเบียนแล้ว</div>
+          </div>
+        </div>
+
+        <!-- Agenda -->
+        <div class="section">
+          <div class="section-title">Agenda</div>
+          <div class="meta-row">
+            <div style="font-weight: var(--weight-semibold); color: var(--color-primary); min-width: 60px;">13:00</div>
+            <div style="font-size: var(--text-body-sm);">เปิดงาน + Keynote</div>
+          </div>
+          <div class="meta-row">
+            <div style="font-weight: var(--weight-semibold); color: var(--color-primary); min-width: 60px;">14:00</div>
+            <div style="font-size: var(--text-body-sm);">Workshop รายกลุ่ม</div>
+          </div>
+          <div class="meta-row">
+            <div style="font-weight: var(--weight-semibold); color: var(--color-primary); min-width: 60px;">16:00</div>
+            <div style="font-size: var(--text-body-sm);">นำเสนอ + โหวต</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky CTA -->
+      <div class="bottom-cta">
+        <button class="btn btn-primary">
+          ลงทะเบียนเข้าร่วม →
+        </button>
+      </div>
+    </div>
+
+    <!-- Annotations -->
+    <div class="annotations">
+      <h4>Design Notes · Screen 1</h4>
+      <ul>
+        <li>Hero ใช้ brand orange · ภาพจริง = banner event</li>
+        <li>Social proof ("42 คน") ลด "กลัวเข้าคนเดียว" (§12.2.1)</li>
+        <li>Countdown deadline warning (orange) สร้าง urgency</li>
+        <li>CTA เดียว · sticky bottom · 48px height (touch ≥44px)</li>
+        <li><strong>Click #1</strong> → ไปหน้า Form</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: FORM ==================== -->
+  <div class="screen-wrap">
+    <div class="screen-label">
+      <span class="screen-step">2</span>
+      <span class="screen-title">Form — Prefilled from SSO</span>
+    </div>
+
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>•••</span>
+      </div>
+      <div class="app-header">
+        <div class="back">‹</div>
+        <div class="title">ลงทะเบียน · AI for Real Factory</div>
+      </div>
+
+      <div class="phone-body">
+        <div class="section">
+          <div class="section-title">ข้อมูลของคุณ (จาก SSO)</div>
+
+          <div class="field">
+            <label>ชื่อ–สกุล</label>
+            <div class="input prefilled">
+              <span>แนน สุขใจ</span>
+              <span class="lock" style="margin-left: auto;">🔒</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>อีเมล</label>
+            <div class="input prefilled">
+              <span>nan.s@real-factory.co</span>
+              <span class="lock" style="margin-left: auto;">🔒</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>แผนก</label>
+            <div class="input prefilled">
+              <span>Marketing · Digital</span>
+              <span class="lock" style="margin-left: auto;">🔒</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">ข้อมูลเพิ่มเติม</div>
+
+          <div class="field">
+            <label>ชื่อเล่น <span class="hint" style="display:inline; margin:0; color: var(--color-text-tertiary);">(สำหรับ check-in)</span></label>
+            <input type="text" class="input input-lg" placeholder="เช่น แนน" value="แนน" />
+          </div>
+
+          <div class="field">
+            <label>หมายเหตุ <span class="hint" style="display:inline; margin:0; color: var(--color-text-tertiary);">(optional)</span></label>
+            <textarea class="input" rows="2" placeholder="เช่น ต้องออกก่อน 16:00"></textarea>
+          </div>
+
+          <div class="check-row">
+            <input type="checkbox" checked />
+            <div class="text">
+              <strong>ยินยอมให้ใช้ข้อมูลส่วนบุคคล</strong>
+              <small>เพื่อจัดงาน · ถอนความยินยอมได้ที่ Profile ตามนโยบาย PDPA</small>
+            </div>
+          </div>
+          <div class="auto-save">
+            <span>💾</span> บันทึกอัตโนมัติ · 2 วินาทีที่แล้ว
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky CTA -->
+      <div class="bottom-cta">
+        <div class="btn-row">
+          <button class="btn btn-ghost">ยกเลิก</button>
+          <button class="btn btn-primary">ยืนยัน · ลงทะเบียน</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Annotations -->
+    <div class="annotations">
+      <h4>Design Notes · Screen 2</h4>
+      <ul>
+        <li>3 fields prefill (lock icon + gray bg) ลดภาระ user</li>
+        <li>แก้ไม่ได้ = ใช้ SSO · ถ้าผิดต้องแก้ที่ Azure AD</li>
+        <li>PDPA consent checkbox (§9.7.2) · default checked</li>
+        <li>Auto-save draft ทุก 10s (§12.8) → resume ได้</li>
+        <li>Cancel (ghost) ซ้าย · Primary ขวา (§15.7.3)</li>
+        <li><strong>Click #2</strong> → Submit → Screen 3</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 3: CONFIRM ==================== -->
+  <div class="screen-wrap">
+    <div class="screen-label">
+      <span class="screen-step">3</span>
+      <span class="screen-title">Confirm — Success State</span>
+    </div>
+
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>•••</span>
+      </div>
+
+      <div class="phone-body" style="padding-bottom: 120px;">
+        <!-- Success -->
+        <div class="success-hero">
+          <div class="success-icon">✓</div>
+          <h2 class="success-title">ยินดีต้อนรับ คุณแนน!</h2>
+          <p class="success-subtitle">ลงทะเบียนสำเร็จ · ส่ง email ยืนยัน<br/>พร้อม calendar invite แล้ว</p>
+
+          <!-- Ticket -->
+          <div class="ticket">
+            <div class="label">Event</div>
+            <div class="value">AI for Real Factory</div>
+            <div class="label">Date</div>
+            <div class="value">28 เม.ย. 2026 · 13:00 น.</div>
+            <div class="label">Location</div>
+            <div class="value">Hall A ชั้น 3</div>
+            <div class="qr">QR CODE</div>
+            <div style="text-align: center; font-size: var(--text-xs); color: var(--color-text-secondary); margin-top: var(--space-2);">
+              แสดง QR ที่จุด check-in
+            </div>
+          </div>
+        </div>
+
+        <!-- Next actions -->
+        <div class="next-actions">
+          <h4>ขั้นตอนถัดไป</h4>
+          <div class="action-item">
+            <div class="icon">🍱</div>
+            <div class="text">
+              <strong>เลือกเมนูอาหาร</strong>
+              <small>ปิดรับ 25 เม.ย.</small>
+            </div>
+            <div class="arrow">›</div>
+          </div>
+          <div class="action-item">
+            <div class="icon">🗳️</div>
+            <div class="text">
+              <strong>โหวตธีมกิจกรรม</strong>
+              <small>เปิดโหวต 20 เม.ย.</small>
+            </div>
+            <div class="arrow">›</div>
+          </div>
+          <div class="action-item">
+            <div class="icon">📅</div>
+            <div class="text">
+              <strong>เพิ่มใน Calendar</strong>
+              <small>ดาวน์โหลด .ics</small>
+            </div>
+            <div class="arrow">›</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky CTA -->
+      <div class="bottom-cta">
+        <button class="btn btn-primary">กลับหน้าหลัก</button>
+      </div>
+    </div>
+
+    <!-- Annotations -->
+    <div class="annotations">
+      <h4>Design Notes · Screen 3</h4>
+      <ul>
+        <li>Delight: greet ด้วยชื่อเล่น · 🎉 (§12.9)</li>
+        <li>Confetti animation 1s (ใช้ไม่เกิน 500ms path-critical)</li>
+        <li>Ticket แสดง QR เตรียม check-in ล่วงหน้า</li>
+        <li>Next actions = progressive disclosure (E3/E4 ต่อ)</li>
+        <li>ICS + email confirm (FR-REG-04)</li>
+        <li>Edit ได้ถึง deadline · trust builder (§12.7)</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- Legend / States Coverage -->
+<div class="legend">
+  <h3>UI States ที่ต้องออกแบบเพิ่ม (§11.3)</h3>
+  <div class="legend-grid">
+    <div class="legend-item">
+      <strong>⏳ Loading</strong>
+      <p>Screen 1: skeleton agenda list · Screen 2: disable form while prefill · Screen 3: spinner ใน button ระหว่าง submit</p>
+    </div>
+    <div class="legend-item">
+      <strong>📭 Empty</strong>
+      <p>ถ้า event ยัง DRAFT → "ยังไม่เปิดลงทะเบียน · จะแจ้งเตือนเมื่อเปิด" + illustration</p>
+    </div>
+    <div class="legend-item">
+      <strong>⚠️ Error (recoverable)</strong>
+      <p>Network fail ตอน submit → inline banner "บันทึกไม่ได้ · เช็คอินเทอร์เน็ตแล้วลองใหม่" + retry</p>
+    </div>
+    <div class="legend-item">
+      <strong>🚫 Error (blocking)</strong>
+      <p>Event ถูก cancel / เต็ม capacity → full-page message + "ดู event อื่น" CTA</p>
+    </div>
+    <div class="legend-item">
+      <strong>🎯 Edge: Already registered</strong>
+      <p>กลับมาดู event ที่ลงทะเบียนแล้ว → CTA เปลี่ยนเป็น "ดู QR" + "ยกเลิก"</p>
+    </div>
+    <div class="legend-item">
+      <strong>⏸ Edge: Past deadline</strong>
+      <p>ปิดรับแล้ว → disable CTA + message "ปิดรับลงทะเบียนเมื่อ 25 เม.ย. · ติดต่อ HR"</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

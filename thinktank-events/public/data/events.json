@@ -1,0 +1,42 @@
+[
+  {
+    "id": "evt-001",
+    "title": "AI for Real Factory",
+    "subtitle": "ระดมสมองโอกาสใหม่ Q2/2026",
+    "status": "REGISTRATION_OPEN",
+    "dateLabel": "28 เม.ย. 2026",
+    "startAt": "2026-04-28T13:00:00+07:00",
+    "endAt": "2026-04-28T17:00:00+07:00",
+    "registrationDeadline": "2026-04-25T17:00:00+07:00",
+    "location": "Real Factory · Hall A ชั้น 3",
+    "heroIcon": "pi-microchip-ai",
+    "registeredCount": 42,
+    "capacity": 80,
+    "agenda": [
+      { "time": "13:00", "title": "เปิดงาน + Keynote" },
+      { "time": "14:00", "title": "Workshop รายกลุ่ม" },
+      { "time": "16:00", "title": "นำเสนอ + โหวต" },
+      { "time": "17:00", "title": "ปิดงาน + Networking" }
+    ]
+  },
+  {
+    "id": "evt-002",
+    "title": "Team Activity · Q1 Recap",
+    "subtitle": "สรุปผลงาน Q1 + Planning Q2",
+    "status": "CLOSED",
+    "dateLabel": "28 มี.ค. 2026",
+    "startAt": "2026-03-28T09:00:00+07:00",
+    "endAt": "2026-03-28T17:00:00+07:00",
+    "registrationDeadline": "2026-03-25T17:00:00+07:00",
+    "location": "Real Factory · Hall B ชั้น 2",
+    "heroIcon": "pi-chart-line",
+    "registeredCount": 68,
+    "capacity": 80,
+    "agenda": [
+      { "time": "09:00", "title": "Opening + Quarterly Review" },
+      { "time": "10:30", "title": "Team Sharing" },
+      { "time": "13:00", "title": "Q2 Planning Workshop" },
+      { "time": "16:00", "title": "Closing + Awards" }
+    ]
+  }
+]

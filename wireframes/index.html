@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thinktank Events — Wireframes</title>
+  <link rel="stylesheet" href="../design-system/design-tokens.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-th);
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+      line-height: var(--leading-relaxed);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-12) var(--space-6);
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      color: var(--color-text-inverse);
+      border-radius: var(--radius-xl);
+      padding: var(--space-12);
+      margin-bottom: var(--space-8);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '🧠';
+      position: absolute;
+      right: var(--space-8); top: 50%;
+      transform: translateY(-50%);
+      font-size: 120px;
+      opacity: 0.25;
+    }
+    .hero .overline {
+      font-size: var(--text-caption);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: var(--space-2);
+    }
+    .hero h1 {
+      font-size: var(--text-display);
+      font-weight: var(--weight-bold);
+      line-height: var(--leading-tight);
+      letter-spacing: var(--tracking-tight);
+      margin-bottom: var(--space-3);
+    }
+    .hero p {
+      font-size: var(--text-h4);
+      opacity: 0.95;
+      max-width: 700px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+    .stat {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      border: 1px solid var(--color-border-light);
+    }
+    .stat .num {
+      font-size: var(--text-h1);
+      font-weight: var(--weight-bold);
+      color: var(--color-primary);
+      line-height: 1;
+    }
+    .stat .label {
+      font-size: var(--text-body-sm);
+      color: var(--color-text-secondary);
+      margin-top: var(--space-1);
+    }
+
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: var(--space-5);
+    }
+    .section-head h2 {
+      font-size: var(--text-h2);
+      font-weight: var(--weight-bold);
+    }
+    .section-head .hint {
+      font-size: var(--text-body-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-5);
+      margin-bottom: var(--space-12);
+    }
+
+    .card {
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--color-border-light);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--duration-normal) var(--ease-out);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-primary);
+    }
+
+    .card-preview {
+      aspect-ratio: 16/10;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .card-preview.e2 {
+      background: linear-gradient(135deg, var(--color-primary-subtle) 0%, var(--color-warning-subtle) 100%);
+    }
+    .card-preview.m1 {
+      background: linear-gradient(135deg, var(--color-info-subtle) 0%, var(--color-primary-subtle) 100%);
+    }
+    .card-preview.coming {
+      background: var(--color-gray-100);
+    }
+    .preview-device {
+      font-size: 80px;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+    }
+
+    .card-body { padding: var(--space-5); }
+    .card-meta {
+      display: flex; gap: var(--space-2); margin-bottom: var(--space-3); flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+    }
+    .chip.role { background: var(--color-primary-subtle); color: var(--color-primary-dark); }
+    .chip.priority { background: var(--color-danger-light); color: var(--color-danger-dark); }
+    .chip.device { background: var(--color-gray-200); color: var(--color-gray-700); }
+    .chip.mot { background: var(--color-warning-subtle); color: var(--color-warning-dark); }
+
+    .card h3 {
+      font-size: var(--text-h4);
+      font-weight: var(--weight-bold);
+      margin-bottom: var(--space-2);
+    }
+    .card p {
+      font-size: var(--text-body-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-4);
+      min-height: 44px;
+    }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--color-border-light);
+      font-size: var(--text-body-sm);
+    }
+    .card-foot .screens {
+      color: var(--color-text-secondary);
+    }
+    .card-foot .open {
+      color: var(--color-primary);
+      font-weight: var(--weight-semibold);
+    }
+
+    .card.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
+    }
+    .link-item {
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex; align-items: center; gap: var(--space-3);
+      text-decoration: none;
+      color: inherit;
+      transition: all var(--duration-fast);
+    }
+    .link-item:hover {
+      border-color: var(--color-primary);
+      background: var(--color-primary-subtle);
+    }
+    .link-icon {
+      width: 40px; height: 40px; border-radius: var(--radius-md);
+      background: var(--color-primary-subtle);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .link-item strong {
+      display: block;
+      font-size: var(--text-body-sm);
+      font-weight: var(--weight-semibold);
+    }
+    .link-item small {
+      font-size: var(--text-xs);
+      color: var(--color-text-secondary);
+    }
+
+    footer {
+      margin-top: var(--space-16);
+      padding: var(--space-6);
+      text-align: center;
+      font-size: var(--text-body-sm);
+      color: var(--color-text-secondary);
+      border-top: 1px solid var(--color-border-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="hero">
+      <div class="overline">Session 03 · PRD → Design</div>
+      <h1>Thinktank Events</h1>
+      <p>Wireframe mockups สำหรับ internal event management platform — ตาม PRD v1.0</p>
+    </section>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="num">20</div>
+        <div class="label">Key Screens (target)</div>
+      </div>
+      <div class="stat">
+        <div class="num">2</div>
+        <div class="label">Wireframes ready</div>
+      </div>
+      <div class="stat">
+        <div class="num">3</div>
+        <div class="label">Roles × 3 Phases</div>
+      </div>
+      <div class="stat">
+        <div class="num">6</div>
+        <div class="label">UI States / screen</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <h2>Wireframes</h2>
+        <span class="hint">คลิกเพื่อดู mockup</span>
+      </div>
+
+      <div class="grid">
+        <!-- E2 -->
+        <a class="card" href="./e2-registration.html">
+          <div class="card-preview e2">
+            <div class="preview-device">📱</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="chip role">👤 Employee</span>
+              <span class="chip priority">P0</span>
+              <span class="chip device">Mobile 390px</span>
+              <span class="chip mot">🎯 First MoT</span>
+            </div>
+            <h3>E2 — ลงทะเบียน Event</h3>
+            <p>Entry → Form (prefilled SSO) → Confirm · ≤3 clicks / 60 วินาที</p>
+            <div class="card-foot">
+              <span class="screens">3 screens</span>
+              <span class="open">เปิดดู →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- M1 -->
+        <a class="card" href="./m1-clevel-rate.html">
+          <div class="card-preview m1">
+            <div class="preview-device">📲</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="chip role">👔 C-Level</span>
+              <span class="chip priority">P0</span>
+              <span class="chip device">iPad 1180px</span>
+              <span class="chip mot">🎯 Critical MoT</span>
+            </div>
+            <h3>M1 — C-Level Rate</h3>
+            <p>Rate → Confirm Modal → Success · Touch 56px · Edit window 10 นาที</p>
+            <div class="card-foot">
+              <span class="screens">3 screens</span>
+              <span class="open">เปิดดู →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Placeholder -->
+        <div class="card disabled">
+          <div class="card-preview coming">
+            <div class="preview-device" style="font-size: 48px; opacity: 0.5;">⏳</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="chip device">Coming soon</span>
+            </div>
+            <h3>E5 · H4 · More</h3>
+            <p>Feedback Form · QR Scanner · Group Manager · Leaderboard · ...</p>
+            <div class="card-foot">
+              <span class="screens">— screens</span>
+              <span class="open">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Related Docs</h2>
+      </div>
+
+      <div class="links">
+        <a class="link-item" href="../prd-thinktank-events.md">
+          <div class="link-icon">📄</div>
+          <div>
+            <strong>PRD v1.0</strong>
+            <small>prd-thinktank-events.md</small>
+          </div>
+        </a>
+        <a class="link-item" href="../design-system/preview.html">
+          <div class="link-icon">🎨</div>
+          <div>
+            <strong>Design Tokens Preview</strong>
+            <small>design-system/preview.html</small>
+          </div>
+        </a>
+        <a class="link-item" href="../prd-to-design-playbook.md">
+          <div class="link-icon">📖</div>
+          <div>
+            <strong>PRD → Design Playbook</strong>
+            <small>prd-to-design-playbook.md</small>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Session 03 · PRD → Design · Real Factory · 2026
+    </footer>
+  </div>
+</body>
+</html>

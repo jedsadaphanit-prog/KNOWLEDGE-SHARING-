@@ -1,0 +1,187 @@
+/* ============================================================
+   Thinktank Events — Design Tokens
+   ============================================================
+   Source: REALFACT Corporate Identity Guideline v1.0
+   Mirrors: /design-system/design-tokens.css
+   ============================================================ */
+
+:root {
+  /* --- Brand --- */
+  --color-primary:          #F05A28;
+  --color-primary-light:    #FF7A4D;
+  --color-primary-dark:     #D14A1E;
+  --color-primary-hover:    #E04E1F;
+  --color-primary-active:   #C44419;
+  --color-primary-subtle:   #FFF0EB;
+  --color-primary-muted:    #FDDDD2;
+
+  --color-secondary:        #231F20;
+  --color-secondary-light:  #3A3536;
+  --color-secondary-hover:  #1A1718;
+
+  /* --- Semantic --- */
+  --color-success:          #28C76F;
+  --color-success-light:    #DFF7E9;
+  --color-success-dark:     #1F9D57;
+  --color-success-subtle:   #E8F8EE;
+
+  --color-danger:           #EA5455;
+  --color-danger-light:     #FDE4E4;
+  --color-danger-dark:      #D63031;
+  --color-danger-subtle:    #FDECEC;
+
+  --color-warning:          #FF9F43;
+  --color-warning-light:    #FFF0E1;
+  --color-warning-dark:     #E08A30;
+  --color-warning-subtle:   #FFF4E6;
+
+  --color-info:             #00CFE8;
+  --color-info-light:       #D6F5FA;
+  --color-info-dark:        #00A8C5;
+  --color-info-subtle:      #E0F7FA;
+
+  /* --- Neutral --- */
+  --color-white:            #FFFFFF;
+  --color-gray-50:          #FAFAFA;
+  --color-gray-100:         #F8F9FA;
+  --color-gray-200:         #E9ECEF;
+  --color-gray-300:         #DEE2E6;
+  --color-gray-400:         #CED4DA;
+  --color-gray-500:         #ADB5BD;
+  --color-gray-600:         #6C757D;
+  --color-gray-700:         #495057;
+  --color-gray-800:         #343A40;
+  --color-gray-900:         #212529;
+  --color-black:            #000000;
+
+  /* --- Surface --- */
+  --color-bg-primary:       #FFFFFF;
+  --color-bg-secondary:     #F8F9FA;
+  --color-bg-tertiary:      #F0F2F5;
+  --color-bg-overlay:       rgba(35, 31, 32, 0.5);
+
+  /* --- Text --- */
+  --color-text-primary:     #231F20;
+  --color-text-secondary:   #6C757D;
+  --color-text-tertiary:    #ADB5BD;
+  --color-text-inverse:     #FFFFFF;
+  --color-text-link:        #F05A28;
+  --color-text-link-hover:  #D14A1E;
+  --color-text-disabled:    #CED4DA;
+
+  /* --- Border --- */
+  --color-border-default:   #DEE2E6;
+  --color-border-light:     #E9ECEF;
+  --color-border-strong:    #CED4DA;
+  --color-border-focus:     #F05A28;
+
+  /* --- Role Colors --- */
+  --color-role-employee:    #6366F1;
+  --color-role-hr:          #EC4899;
+  --color-role-clevel:      #F05A28;
+
+  /* --- Typography --- */
+  --font-th:                'IBM Plex Sans Thai', sans-serif;
+  --font-en:                'IBM Plex Sans Thai', sans-serif;
+  --font-mono:              'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+
+  --text-display:           48px;
+  --text-h1:                36px;
+  --text-h2:                28px;
+  --text-h3:                22px;
+  --text-h4:                18px;
+  --text-body:              16px;
+  --text-body-sm:           14px;
+  --text-caption:           12px;
+  --text-xs:                12px;
+
+  --weight-light:           300;
+  --weight-regular:         400;
+  --weight-medium:          500;
+  --weight-semibold:        600;
+  --weight-bold:            700;
+
+  --leading-tight:          1.1;
+  --leading-snug:           1.2;
+  --leading-normal:         1.4;
+  --leading-relaxed:        1.6;
+  --leading-loose:          1.8;
+
+  --tracking-tight:         -2px;
+  --tracking-snug:          -1px;
+  --tracking-normal:        0;
+  --tracking-wide:          1px;
+  --tracking-wider:         2px;
+
+  /* --- Spacing (4px grid) --- */
+  --space-0:                0;
+  --space-1:                4px;
+  --space-2:                8px;
+  --space-3:                12px;
+  --space-4:                16px;
+  --space-5:                20px;
+  --space-6:                24px;
+  --space-8:                32px;
+  --space-10:               40px;
+  --space-12:               48px;
+  --space-16:               64px;
+  --space-20:               80px;
+  --space-24:               96px;
+
+  /* --- Component Sizing --- */
+  --size-input-sm:          32px;
+  --size-input-md:          40px;
+  --size-input-lg:          48px;
+  --size-btn-sm:            32px;
+  --size-btn-md:            40px;
+  --size-btn-lg:            48px;
+  --size-touch-target:      44px;
+  --size-touch-clevel:      56px;
+  --size-sidebar:           260px;
+  --size-topbar:            64px;
+  --size-content-max:       1200px;
+  --size-form-max:          640px;
+
+  /* --- Radius --- */
+  --radius-none:            0;
+  --radius-sm:              4px;
+  --radius-md:              8px;
+  --radius-lg:              12px;
+  --radius-xl:              16px;
+  --radius-2xl:             20px;
+  --radius-full:            9999px;
+
+  /* --- Shadow --- */
+  --shadow-xs:              0 1px 2px rgba(35, 31, 32, 0.05);
+  --shadow-sm:              0 1px 3px rgba(35, 31, 32, 0.08), 0 1px 2px rgba(35, 31, 32, 0.04);
+  --shadow-md:              0 4px 6px rgba(35, 31, 32, 0.07), 0 2px 4px rgba(35, 31, 32, 0.04);
+  --shadow-lg:              0 10px 15px rgba(35, 31, 32, 0.07), 0 4px 6px rgba(35, 31, 32, 0.04);
+  --shadow-xl:              0 20px 25px rgba(35, 31, 32, 0.08), 0 8px 10px rgba(35, 31, 32, 0.03);
+  --shadow-focus:           0 0 0 3px rgba(240, 90, 40, 0.3);
+
+  /* --- Motion --- */
+  --duration-fast:          100ms;
+  --duration-normal:        200ms;
+  --duration-slow:          300ms;
+  --ease-in:                cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:               cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:            cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Z-Index --- */
+  --z-dropdown:             100;
+  --z-sticky:               200;
+  --z-sidebar:              300;
+  --z-overlay:              400;
+  --z-modal:                500;
+  --z-popover:              600;
+  --z-tooltip:              700;
+  --z-toast:                800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast:    0ms;
+    --duration-normal:  0ms;
+    --duration-slow:    0ms;
+  }
+}

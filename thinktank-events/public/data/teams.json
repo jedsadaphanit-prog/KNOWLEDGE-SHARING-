@@ -1,0 +1,59 @@
+[
+  {
+    "id": "team-001",
+    "eventId": "evt-001",
+    "name": "ทีม Orange",
+    "colorToken": "var(--color-primary)",
+    "topic": "AI Chatbot ตอบลูกค้าอัตโนมัติ 24/7",
+    "members": ["แนน", "กฤต", "ปิย", "พร", "วิท"],
+    "rated": true,
+    "averageScore": 4.3
+  },
+  {
+    "id": "team-002",
+    "eventId": "evt-001",
+    "name": "ทีม Blue",
+    "colorToken": "var(--color-info-dark)",
+    "topic": "Predictive Maintenance ในโรงงาน",
+    "members": ["ศรี", "นก", "เจน", "ดี", "ฟ้า"],
+    "rated": true,
+    "averageScore": 3.7
+  },
+  {
+    "id": "team-003",
+    "eventId": "evt-001",
+    "name": "ทีม Green",
+    "colorToken": "var(--color-success-dark)",
+    "topic": "Smart Office + ESG Tracking",
+    "members": ["นภ", "จิ๊บ", "โอม", "ต้า", "เม"],
+    "rated": true,
+    "averageScore": 4.0
+  },
+  {
+    "id": "team-004",
+    "eventId": "evt-001",
+    "name": "ทีม Purple",
+    "colorToken": "var(--color-role-employee)",
+    "topic": "HR Assistant สรุป feedback พนักงาน",
+    "members": ["สมศรี", "กฤต", "นภา", "ปิยะ", "วิทยา"],
+    "rated": false
+  },
+  {
+    "id": "team-005",
+    "eventId": "evt-001",
+    "name": "ทีม Yellow",
+    "colorToken": "var(--color-warning)",
+    "topic": "Auto-generate Sales Pitch จาก lead",
+    "members": ["หนึ่ง", "สอง", "สาม", "สี่", "ห้า", "หก"],
+    "rated": false
+  },
+  {
+    "id": "team-006",
+    "eventId": "evt-001",
+    "name": "ทีม Red",
+    "colorToken": "var(--color-danger)",
+    "topic": "AI ช่วยออกแบบ Product Packaging",
+    "members": ["โต", "กลาง", "เล็ก", "น้อย", "มาก"],
+    "rated": false
+  }
+]

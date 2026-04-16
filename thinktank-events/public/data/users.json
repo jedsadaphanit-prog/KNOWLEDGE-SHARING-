@@ -1,0 +1,92 @@
+[
+  {
+    "id": "usr-emp-001",
+    "name": "แนน สุขใจ",
+    "nickname": "แนน",
+    "email": "nan.s@real-factory.co",
+    "department": "Marketing · Digital",
+    "role": "EMPLOYEE",
+    "avatarInitials": "NS"
+  },
+  {
+    "id": "usr-emp-002",
+    "name": "กฤต วรรณวิทย์",
+    "nickname": "กฤต",
+    "email": "krit.w@real-factory.co",
+    "department": "Engineering",
+    "role": "EMPLOYEE",
+    "avatarInitials": "KW"
+  },
+  {
+    "id": "usr-emp-003",
+    "name": "ปิยะ รัตนวงศ์",
+    "nickname": "ปิย",
+    "email": "piya.r@real-factory.co",
+    "department": "Operations",
+    "role": "EMPLOYEE",
+    "avatarInitials": "PR"
+  },
+  {
+    "id": "usr-emp-004",
+    "name": "สมศรี ใจดี",
+    "nickname": "ศรี",
+    "email": "somsri.j@real-factory.co",
+    "department": "Finance",
+    "role": "EMPLOYEE",
+    "avatarInitials": "SJ"
+  },
+  {
+    "id": "usr-emp-005",
+    "name": "นภา พงศ์ศักดิ์",
+    "nickname": "นก",
+    "email": "napa.p@real-factory.co",
+    "department": "Marketing · Digital",
+    "role": "EMPLOYEE",
+    "avatarInitials": "NP"
+  },
+  {
+    "id": "usr-emp-006",
+    "name": "วิทยา เทพเจริญ",
+    "nickname": "วิท",
+    "email": "witaya.t@real-factory.co",
+    "department": "Engineering",
+    "role": "EMPLOYEE",
+    "avatarInitials": "WT"
+  },
+  {
+    "id": "usr-hr-001",
+    "name": "เจน ภิรมย์สุข",
+    "nickname": "เจน",
+    "email": "jane.p@real-factory.co",
+    "department": "People Operations",
+    "role": "HR",
+    "avatarInitials": "JP"
+  },
+  {
+    "id": "usr-hr-002",
+    "name": "พร สุขสบาย",
+    "nickname": "พร",
+    "email": "porn.s@real-factory.co",
+    "department": "People Operations",
+    "role": "HR",
+    "avatarInitials": "PS"
+  },
+  {
+    "id": "usr-ceo-001",
+    "name": "ต้น ตระกูลดี",
+    "nickname": "คุณต้น",
+    "email": "ton.t@real-factory.co",
+    "department": "Executive",
+    "role": "C_LEVEL",
+    "avatarInitials": "TT"
+  },
+  {
+    "id": "usr-ceo-002",
+    "name": "ดวงใจ มหาศิริ",
+    "nickname": "คุณดวง",
+    "email": "duangjai.m@real-factory.co",
+    "department": "Executive",
+    "role": "C_LEVEL",
+    "avatarInitials": "DM"
+  }
+]
